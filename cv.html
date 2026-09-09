@@ -3,404 +3,542 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shin Dong-Yeon — CV</title>
+<title>CV — Shin Dong-Yeon</title>
 <meta name="author" content="Shin Dong-Yeon">
-<meta name="description" content="Shin Dong-Yeon is a Ph.D. student at KAIST AMILab working on inferring the physical world — shape, motion, color, and light — from images.">
-<link rel="shortcut icon" href="images/favicon/camera.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<meta name="description" content="Curriculum Vitae of Shin Dong-Yeon — Ph.D. student at KAIST AMILab, working on 3D/4D scene reconstruction and generative models.">
 <style>
+/* A single-column, LaTeX-flavoured CV sheet.
+ * Metrics are kept in pt so the screen sheet and the printed page agree. */
 :root{
-  --paper:#f4f5f3;
-  --card:#ffffff;
-  --ink:#15181b;
-  --muted:#6c7176;
-  --line:#dfe0dc;
-  --light:#e0a32e;      /* specular highlight — used sparingly */
-  --light-deep:#8a6212; /* the same accent, dark enough for text */
-  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --base:13.3333px;      /* 10pt at 96dpi */
+  --indent:1.5em;
+  --fg:#000;
+  --gray:#777;
+  --link:#3c67c2;
+  --rule:1.5pt;          /* the heavy rule under the header */
+  --page-w:210mm;
+  --page-h:297mm;
+  --margin-x:22.45mm;
+  --margin-y:22mm;
 }
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:var(--sans);
-  font-size:15px;
-  line-height:1.6;
-  font-feature-settings:"tnum" 1;
+  background:#f2f2f2;
+  color:var(--fg);
+  font-family:Helvetica,"Helvetica Neue",Arial,"Apple SD Gothic Neo",sans-serif;
+  font-size:var(--base);
+  line-height:1.25;
 }
-a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
-a:hover{border-bottom-color:var(--light-deep);color:var(--light-deep)}
-a:focus-visible{outline:2px solid var(--light-deep);outline-offset:3px;border-radius:2px}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--link);text-decoration:underline}
+a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 
-.skip{position:absolute;left:-9999px}
-.skip:focus{left:12px;top:12px;background:var(--card);padding:8px 12px;z-index:10}
+.doc{padding:24px 12px}
+/* .fit clips the un-scaled stack; .pages is what gets scaled on narrow screens. */
+.fit{overflow:hidden}
+.pages{width:var(--page-w);margin:0 auto;transform-origin:top left}
+.sheet{
+  position:relative;
+  width:var(--page-w);height:var(--page-h);
+  margin:0 auto 24px;
+  padding:var(--margin-y) var(--margin-x);
+  background:#fff;
+  box-shadow:0 1px 4px rgba(0,0,0,.14);
+}
+.sheet:last-child{margin-bottom:0}
+/* overflow:hidden keeps scrollHeight measurable while clipping any spill */
+.sheet-body{height:100%;overflow:hidden}
+/* A section that opens a page shouldn't carry its 20pt lead-in. */
+.sheet-body>:first-child{margin-top:0}
+.sheet-body>.section:first-child>.section-title{margin-top:0}
+.pagenum{
+  position:absolute;left:0;right:0;bottom:11mm;
+  text-align:center;font-size:.85em;color:var(--gray);
+}
+/* Content lives here until the paginator moves it onto sheets. */
+.src{display:none}
+.src--fallback{display:block;height:auto;min-height:0}
 
-/* ---------- shell ---------- */
-.shell{
-  max-width:1120px;
-  margin:0 auto;
-  padding:56px 32px 96px;
-  display:grid;
-  grid-template-columns:264px 1fr;
-  gap:64px;
-  align-items:start;
+/* ---------- header ---------- */
+.name{font-size:2.488em;font-weight:700;line-height:1.1;margin:0}
+.position{margin-top:4pt;font-size:1.05em;color:#333}
+.contact{margin-top:3pt}
+.contact .sep{margin:0 .45em;color:var(--gray)}
+hr.rule{margin:5pt 0 0;border:0;border-top:var(--rule) solid var(--fg)}
+
+/* ---------- sections ---------- */
+.section{display:flow-root}
+.section-title{
+  font-size:1.2em;font-weight:700;text-transform:uppercase;
+  letter-spacing:.02em;margin:20pt 0 10pt;
+}
+.subsection-title{font-weight:700;margin:10pt 0 6pt .8em}
+
+/* ---------- entries ----------
+ * line 1: bold title .......... location
+ * line 2: detail ............... date          */
+.entry{padding-left:var(--indent);margin-bottom:7pt}
+.entry:last-child{margin-bottom:0}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:.6em}
+.row .left{flex:1 1 auto}
+.row .right{flex:0 0 auto;white-space:nowrap;color:#333}
+.title{font-weight:700}
+.detail{color:#222}
+.note{font-size:.9em;color:#333}
+
+/* ---------- publications ---------- */
+/* Abbreviations: centred two-column table, key separated by a hairline rule. */
+.abbrev-wrap{overflow-x:auto;margin:10pt 0 12pt}
+.abbrev{margin:0 auto;border-collapse:collapse;font-size:.9em}
+.abbrev caption{font-weight:700;padding-bottom:1mm;caption-side:top}
+.abbrev td{padding:.5pt 0;vertical-align:top}
+.abbrev .k{text-align:center;white-space:nowrap;padding-right:.6em;border-right:.4pt solid var(--fg)}
+.abbrev .v{padding-left:.6em}
+
+.pubs{list-style:none;margin:0;padding-left:var(--indent)}
+/* Reverse numbering: the oldest paper keeps C01, so labels never shift. */
+.pubs>li.numbered{position:relative;padding-left:3em}
+.pubs>li .label{position:absolute;left:0;font-weight:700}
+.pubs>li{margin-bottom:7pt}
+.pubs>li:last-child{margin-bottom:0}
+.authors{color:#222}
+.me{font-weight:700}
+.pub-title{font-style:normal;color:var(--link)}
+.venue{font-weight:700;font-style:italic;color:var(--gray)}
+.links{font-size:.9em;color:var(--gray)}
+.links a{color:var(--link)}
+
+/* ---------- plain lists ---------- */
+.list{list-style:none;margin:0;padding-left:var(--indent)}
+.list--tight>li{margin-bottom:2pt}
+.list>li{margin-bottom:4pt}
+.list>li:last-child{margin-bottom:0}
+.freeform{padding-left:var(--indent)}
+
+/* ---------- PDF button (screen only) ---------- */
+.toolbar{
+  position:fixed;top:16px;
+  left:min(calc(50% + var(--page-w)/2 - 12px),calc(100% - 12px));
+  transform:translateX(-100%);
+  width:max-content;z-index:20;
+}
+.pdf{
+  display:inline-flex;align-items:center;gap:.5em;
+  font:inherit;font-size:12px;line-height:1;white-space:nowrap;
+  padding:9px 13px;border:1px solid #c9ccc4;border-radius:999px;
+  background:#fff;color:#333;cursor:pointer;
+  box-shadow:0 1px 6px rgba(0,0,0,.14);
+}
+.pdf:hover{background:#f6f7f4;color:#000}
+
+@media (max-width:760px){
+  .doc{padding:12px 0}
+  .sheet{padding:20px 18px;box-shadow:none}
+  .toolbar{position:static;transform:none;width:auto;padding:12px 18px 0}
+  .row{display:block}
+  .row .right{color:var(--gray)}
 }
 
-/* ---------- left rail ---------- */
-.rail{position:sticky;top:56px}
-.portrait{
-  width:168px;height:168px;border-radius:50%;
-  background:#e6e7e3;
-  display:flex;align-items:center;justify-content:center;
-  font-family:var(--serif);font-size:44px;color:var(--muted);
-  overflow:hidden;margin-bottom:24px;
-}
-.portrait img{width:100%;height:100%;object-fit:cover;display:block}
-.name{
-  font-family:var(--serif);
-  font-size:31px;line-height:1.15;font-weight:500;
-  letter-spacing:-.01em;margin:0 0 2px;
-}
-.name-kr{font-family:var(--serif);color:var(--muted);font-size:16px;margin:0 0 16px}
-.rail-contact{margin:0 0 22px;font-size:14px;color:var(--muted)}
-.rail-contact a{color:var(--ink)}
-.rail-links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin-bottom:30px}
-
-nav ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
-nav li a{
-  display:block;padding:5px 0 5px 14px;margin-left:-1px;
-  border:0;border-left:1px solid transparent;
-  font-size:13.5px;color:var(--muted);
-}
-nav li a:hover{color:var(--ink);border-left-color:var(--line)}
-nav li a.on{color:var(--ink);border-left-color:var(--light);font-weight:500}
-
-/* ---------- main ---------- */
-.lede{
-  font-family:var(--serif);
-  font-size:19px;line-height:1.62;
-  max-width:62ch;margin:0 0 44px;
-}
-.lede em{font-style:italic}
-
-section{margin-bottom:48px;scroll-margin-top:40px}
-h2{
-  font-size:13px;font-weight:600;letter-spacing:.02em;
-  margin:0 0 18px;padding-bottom:8px;
-  border-bottom:1px solid var(--line);
-}
-
-/* entry rows: date spine on the left */
-.row{
-  display:grid;grid-template-columns:118px 1fr;gap:22px;
-  padding:13px 0;border-bottom:1px solid var(--line);
-}
-.row:last-child{border-bottom:0}
-.when{color:var(--muted);font-size:13px;padding-top:2px;white-space:nowrap}
-.what strong{font-weight:600}
-.what .sub{color:var(--muted);font-size:14px;display:block}
-.what p{margin:4px 0 0;color:var(--muted);font-size:14px;max-width:66ch}
-.here{
-  display:inline-block;width:6px;height:6px;border-radius:50%;
-  background:var(--light);vertical-align:middle;margin-left:7px;
-}
-
-/* publications */
-.pubs{margin:0;padding:0;list-style:none;counter-reset:none}
-.pubs li{padding:13px 0;border-bottom:1px solid var(--line)}
-.pubs li:last-child{border-bottom:0}
-.pubs .title{display:block}
-.pubs .title.tentative{font-style:italic;color:var(--muted)}
-.pubs .authors{color:var(--muted);font-size:14px}
-.pubs .me{color:var(--ink);font-weight:600}
-.pubs .at{font-size:13.5px;color:var(--light-deep);margin-top:2px;display:block}
-.group{font-size:13px;color:var(--muted);margin:22px 0 2px}
-.group:first-of-type{margin-top:0}
-
-.plain{margin:0;padding:0;list-style:none}
-.plain li{padding:8px 0;border-bottom:1px solid var(--line)}
-.plain li:last-child{border-bottom:0}
-.plain .when-inline{color:var(--muted);font-size:13px;margin-left:6px}
-
-.service{display:grid;grid-template-columns:118px 1fr;gap:22px;padding:13px 0}
-.service .what{display:flex;flex-wrap:wrap;gap:4px 14px}
-
-footer{color:var(--muted);font-size:13px;padding-top:8px}
-
-/* ---------- responsive ---------- */
-@media (max-width:860px){
-  .shell{grid-template-columns:1fr;gap:36px;padding:36px 22px 72px}
-  .rail{position:static}
-  .portrait{width:132px;height:132px;font-size:36px}
-  nav{display:none}
-  .row,.service{grid-template-columns:1fr;gap:2px}
-  .when{padding-top:0;order:-1}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-/* ---------- print to a clean PDF ---------- */
 @media print{
-  body{background:#fff;font-size:10.5pt}
-  .shell{display:block;max-width:none;padding:0}
-  .rail{position:static;margin-bottom:20pt}
-  nav,.portrait{display:none}
-  section{margin-bottom:16pt;break-inside:avoid}
-  .row,.pubs li{break-inside:avoid}
-  a{border:0}
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .doc{padding:0}
+  .fit{overflow:visible;height:auto!important}
+  .pages{transform:none!important;width:auto;margin:0}
+  /* a hair under 297mm: an exact match rounds into a trailing blank page */
+  .sheet{width:auto;height:296mm;margin:0;box-shadow:none;break-after:page}
+  .sheet:last-child{break-after:auto}
+  .toolbar{display:none}
+  .section-title{break-after:avoid}
+  .entry,.pubs>li,.list>li{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
 
-<div class="shell">
-
-  <!-- ============ left rail ============ -->
-  <header class="rail">
-    <div class="portrait">
-      <img src="images/dongyeon.jpeg" alt="Shin Dong-Yeon">
-    </div>
-    <h1 class="name">Shin Dong-Yeon</h1>
-    <p class="name-kr">신동연</p>
-    <p class="rail-contact"><a href="mailto:shindy@kaist.ac.kr">shindy@kaist.ac.kr</a><br>AMILab, KAIST · Daejeon, Korea</p>
-    <p class="rail-links">
-      <a href="https://scholar.google.com/citations?user=A4E0bWEAAAAJ&amp;hl=en">Google Scholar</a>
-      <a href="https://github.com/Shin-Dong-Yeon/">GitHub</a>
-      <a href="https://www.linkedin.com/in/shin-dong-yeon/">LinkedIn</a>
-      <a href="./">Homepage</a>
-      <a href="data/Dong-Yeon-CV.pdf">PDF</a>
-    </p>
-    <nav aria-label="Sections">
-      <ol>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#awards">Awards</a></li>
-        <li><a href="#service">Service</a></li>
-        <li><a href="#teaching">Teaching</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-      </ol>
-    </nav>
-  </header>
-
-  <!-- ============ main ============ -->
-  <main id="main">
-
-    <p class="lede">
-      I am a Ph.D. student at <a href="https://ami.kaist.ac.kr">KAIST AMILab</a>,
-      advised by <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a>.
-      I received my M.S. and B.S., both in Electrical Engineering, from POSTECH.
-      I work on computer vision, generative models, and image processing — most of my research is about
-      <em>inferring the physical world</em> (shape, motion, color, light) from ordinary images, so that scenes
-      can be relit, re-rendered, and animated rather than merely replayed.
-    </p>
-
-    <section id="education">
-      <h2>Education</h2>
-      <div class="row">
-        <div class="when">Mar 2026 —<span class="here" title="Current"></span></div>
-        <div class="what">
-          <strong>Ph.D., Electrical Engineering</strong>
-          <span class="sub">KAIST · Daejeon, Korea</span>
-          <p>Advisor: <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a></p>
-        </div>
-      </div>
-      <div class="row">
-        <div class="when">Feb 2024 – Feb 2026</div>
-        <div class="what">
-          <strong>M.S., Electrical Engineering</strong>
-          <span class="sub">POSTECH · Pohang, Korea</span>
-          <p>Advisor: <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a><br>
-             Thesis: High Dynamic Range Space-Time View Synthesis of Dynamic Scenes</p>
-        </div>
-      </div>
-      <div class="row">
-        <div class="when">Feb 2019 – Feb 2024</div>
-        <div class="what">
-          <strong>B.S., Electrical Engineering</strong>
-          <span class="sub">POSTECH · Pohang, Korea</span>
-          <p>Undergraduate thesis advisor: Chulhong Kim</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="publications">
-      <h2>Publications</h2>
-
-      <p class="group">Conference</p>
-      <ul class="pubs">
-        <li>
-          <span class="title"><a href="https://arxiv.org/abs/2609.05382">Reflection-aware Generative Novel View Synthesis</a></span>
-          <span class="authors"><a href="https://kim-geonu.github.io/">GeonU Kim</a>, <span class="me">Shin Dong-Yeon</span>, <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a></span>
-          <span class="at">ECCV 2026 ·
-            <a href="https://kim-geonu.github.io/Ref-GeNVS/">project page</a> ·
-            <a href="https://arxiv.org/abs/2609.05382">paper</a> ·
-            <a href="https://github.com/kaist-ami/Ref-GeNVS">code</a></span>
-        </li>
-        <li>
-          <span class="title"><a href="https://arxiv.org/abs/2603.08313">HDR-NSFF: High Dynamic Range Neural Scene Flow Fields</a></span>
-          <span class="authors"><span class="me">Shin Dong-Yeon</span>, <a href="https://kim-junseong.github.io/">Kim Jun-Seong</a>, <a href="https://sites.google.com/view/kwon-byung--ki/">Kwon Byung-Ki</a>, <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a></span>
-          <span class="at">ICLR 2026 ·
-            <a href="https://shin-dong-yeon.github.io/HDR-NSFF/">project page</a> ·
-            <a href="https://arxiv.org/abs/2603.08313">paper</a> ·
-            <a href="https://github.com/kaist-ami/HDR-NSFF">code</a></span>
-        </li>
-      </ul>
-
-      <p class="group">Under review</p>
-      <ul class="pubs">
-        <li>
-          <span class="title tentative">A training-free, image-level defense against typographic attacks on vision-language models</span>
-        </li>
-        <li>
-          <span class="title tentative">Animatable Gaussian head avatars synthesized from a single motion-blurred portrait image</span>
-        </li>
-      </ul>
-
-      <p class="group">Workshop</p>
-      <ul class="pubs">
-        <li>
-          <span class="title"><a href="https://openreview.net/forum?id=yYNpug2B8d">Dynamic HDR Radiance Fields via Neural Scene Flow</a></span>
-          <span class="authors"><span class="me">Shin Dong-Yeon</span>, <a href="https://kim-junseong.github.io/">Kim Jun-Seong</a>, <a href="https://sites.google.com/view/kwon-byung--ki/">Kwon Byung-Ki</a>, <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a></span>
-          <span class="at">ICCV Workshop on Wild3D, 2025</span>
-        </li>
-        <li>
-          <span class="title">HDR-NSFF: High Dynamic Range Neural Scene Flow Fields</span>
-          <span class="authors"><span class="me">Shin Dong-Yeon</span>, <a href="https://kim-junseong.github.io/">Kim Jun-Seong</a>, <a href="https://sites.google.com/view/kwon-byung--ki/">Kwon Byung-Ki</a>, <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a></span>
-          <span class="at">37th Workshop on Image Processing and Image Understanding (IPIU), 2025 · Outstanding Poster Award</span>
-        </li>
-      </ul>
-    </section>
-
-    <section id="awards">
-      <h2>Awards &amp; honors</h2>
-      <ul class="plain">
-        <li>Outstanding Poster Award, IPIU<span class="when-inline">2025</span></li>
-      </ul>
-    </section>
-
-    <section id="service">
-      <h2>Service</h2>
-      <div class="service">
-        <div class="when">Reviewer</div>
-        <div class="what"><span>NeurIPS 2026</span><span>WACV 2026</span></div>
-      </div>
-      <div class="service" style="border-top:1px solid var(--line)">
-        <div class="when">Infrastructure</div>
-        <div class="what">GPU cluster and shared-server administration, KAIST AMILab (2024 —)</div>
-      </div>
-    </section>
-
-    <section id="teaching">
-      <h2>Teaching</h2>
-      <ul class="plain">
-        <li>Teaching Assistant, EECE372 Microprocessor Architecture and Applications, POSTECH<span class="when-inline">2024</span></li>
-        <li>Teaching Assistant, Computer Vision Theory, NAVER Boostcamp AI Tech 7th<span class="when-inline">2024</span></li>
-        <li>Tutor, University Physics 1 &amp; 2, Student Mentoring Program, POSTECH<span class="when-inline">2021 – 2022</span></li>
-      </ul>
-    </section>
-
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="row">
-        <div class="when">Apr – Nov 2025</div>
-        <div class="what">
-          <strong>Spatio-temporal dynamic 3D cognitive maps for outdoor autonomous driving</strong>
-          <span class="sub">Funded by ETRI, Korea</span>
-          <p>Built cognitive maps from time-varying multimodal data and coupled them with
-             vision-language models to generate semantic scene descriptions.</p>
-        </div>
-      </div>
-      <div class="row">
-        <div class="when">Apr – Nov 2024</div>
-        <div class="what">
-          <strong>3D cognitive map reconstruction for driving environments using VLMs</strong>
-          <span class="sub">Funded by ETRI, Korea</span>
-          <p>Efficient construction and use of multi-modal cognitive maps.</p>
-        </div>
-      </div>
-      <div class="row">
-        <div class="when">Jul – Nov 2023</div>
-        <div class="what">
-          <strong>Robust optical flow estimation against exposure change</strong>
-          <span class="sub">Undergraduate Research Program, POSTECH AMILab</span>
-        </div>
-      </div>
-      <div class="row">
-        <div class="when">Jul – Aug 2022</div>
-        <div class="what">
-          <strong>Smartwatch gesture recognition via time-series classification</strong>
-          <span class="sub">Samsung MX internship</span>
-          <p>Recognized hand gestures from smartwatch PPG and IMU signals.</p>
-        </div>
-      </div>
-      <div class="row">
-        <div class="when">Aug 2021 – Jun 2022</div>
-        <div class="what">
-          <strong>State estimation for lithium-ion batteries</strong>
-          <span class="sub">Undergraduate thesis project</span>
-          <p>Estimated SoC and SoH from battery time-series data.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience">
-      <h2>Experience</h2>
-      <div class="row">
-        <div class="when">2023</div>
-        <div class="what">
-          <strong>Undergraduate Research Intern</strong>
-          <span class="sub">Advanced Machine Intelligence Lab, POSTECH · Jan–Feb, Jul–Nov</span>
-          <p>Robust optical flow estimation under exposure change. Advisor: <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a></p>
-        </div>
-      </div>
-      <div class="row">
-        <div class="when">Jul – Aug 2022</div>
-        <div class="what">
-          <strong>Research Intern</strong>
-          <span class="sub">Samsung Mobile eXperience, Communication Processor Lab · Suwon</span>
-          <p>Smartwatch-based hand gesture recognition. Advisor: Yongsang Cho</p>
-        </div>
-      </div>
-      <div class="row">
-        <div class="when">Jun – Aug 2021</div>
-        <div class="what">
-          <strong>Intern</strong>
-          <span class="sub">SK Hynix, Test Prior Technology Team · Seongnam</span>
-          <p>Performance and quality assessment methodology for SSD and HDD</p>
-        </div>
-      </div>
-    </section>
-
-    <footer>Last updated September 2026</footer>
-  </main>
+<div class="toolbar">
+  <button class="pdf" type="button" onclick="window.print()">Download PDF</button>
 </div>
 
+<div class="doc">
+  <div class="fit"><div class="pages" id="pages"></div></div>
+</div>
+
+<div class="src" id="src">
+
+  <!-- ================= header ================= -->
+  <header>
+    <h1 class="name">Shin Dong-Yeon</h1>
+    <p class="position">Ph.D. Student at KAIST, Advanced Machine Intelligence Lab</p>
+    <p class="contact">
+      <a href="mailto:shindy@kaist.ac.kr">shindy@kaist.ac.kr</a><span class="sep">|</span>
+      <a href="mailto:shindy.duke@gmail.com">shindy.duke@gmail.com</a><span class="sep">|</span>
+      <a href="https://shin-dong-yeon.github.io">shin-dong-yeon.github.io</a><span class="sep">|</span>
+      <a href="https://scholar.google.com/citations?user=A4E0bWEAAAAJ&amp;hl=en">Google Scholar</a>
+    </p>
+    <hr class="rule">
+  </header>
+
+  <!-- ================= education ================= -->
+  <section class="section">
+    <h2 class="section-title">Education</h2>
+
+    <div class="entry">
+      <div class="row">
+        <span class="left title">Korea Advanced Institute of Science and Technology, KAIST</span>
+        <span class="right">Daejeon, Korea</span>
+      </div>
+      <div class="row">
+        <span class="left detail">Ph.D., Electrical Engineering (Advisor:
+          <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a>)</span>
+        <span class="right">Mar. 2026 – Present</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <span class="left title">Pohang University of Science and Technology, POSTECH</span>
+        <span class="right">Pohang, Korea</span>
+      </div>
+      <div class="row">
+        <span class="left detail">M.S., Electrical Engineering (Advisor:
+          <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a>)</span>
+        <span class="right">Feb. 2024 – Feb. 2026</span>
+      </div>
+      <div class="note">Thesis: High Dynamic Range Space-Time View Synthesis of Dynamic Scenes</div>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <span class="left title">Pohang University of Science and Technology, POSTECH</span>
+        <span class="right">Pohang, Korea</span>
+      </div>
+      <div class="row">
+        <span class="left detail">B.S., Electrical Engineering</span>
+        <span class="right">Feb. 2019 – Feb. 2024</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= research interests ================= -->
+  <section class="section">
+    <h2 class="section-title">Research Interests</h2>
+    <div class="freeform">
+      Inferring the physical world — shape, motion, color, and light — from ordinary images,
+      so that scenes can be relit, re-rendered, and animated rather than merely replayed.
+      <br>
+      <b>Keywords:</b> 3D/4D scene reconstruction, neural rendering, generative models,
+      high dynamic range imaging, computer vision.
+    </div>
+  </section>
+
+  <!-- ================= publications ================= -->
+  <section class="section">
+    <h2 class="section-title">Publications</h2>
+
+    <div class="abbrev-wrap">
+      <table class="abbrev">
+        <caption>Abbreviations</caption>
+        <tbody>
+          <tr><td class="k">ECCV</td><td class="v">European Conference on Computer Vision</td></tr>
+          <tr><td class="k">ICLR</td><td class="v">International Conference on Learning Representations</td></tr>
+          <tr><td class="k">IPIU</td><td class="v">Workshop on Image Processing and Image Understanding</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection-title">Conference Papers</h3>
+    <ul class="pubs">
+      <li class="numbered">
+        <span class="label">C04.</span>
+        <div class="authors">
+          A paper on &ldquo;<span class="pub-title">Animatable Gaussian head avatars from a single
+          motion-blurred portrait image</span>.&rdquo;
+        </div>
+        <div><span class="venue">Under review</span>.</div>
+      </li>
+      <li class="numbered">
+        <span class="label">C03.</span>
+        <div class="authors">
+          A paper on &ldquo;<span class="pub-title">Training-free, image-level defense against
+          typographic attacks on vision-language models</span>.&rdquo;
+        </div>
+        <div><span class="venue">Under review</span>.</div>
+      </li>
+      <li class="numbered">
+        <span class="label">C02.</span>
+        <div class="authors">
+          <a href="https://kim-geonu.github.io/">GeonU Kim</a>,
+          <span class="me">Shin Dong-Yeon</span>,
+          <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a>,
+          &ldquo;<span class="pub-title"><a href="https://kim-geonu.github.io/Ref-GeNVS/">Reflection-aware
+          Generative Novel View Synthesis</a></span>.&rdquo;
+        </div>
+        <div><span class="venue">ECCV 2026</span>.</div>
+      </li>
+      <li class="numbered">
+        <span class="label">C01.</span>
+        <div class="authors">
+          <span class="me">Shin Dong-Yeon</span>,
+          <a href="https://kim-junseong.github.io/">Kim Jun-Seong</a>,
+          <a href="https://sites.google.com/view/kwon-byung--ki/">Kwon Byung-Ki</a>,
+          <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a>,
+          &ldquo;<span class="pub-title"><a href="https://shin-dong-yeon.github.io/HDR-NSFF/">HDR-NSFF:
+          High Dynamic Range Neural Scene Flow Fields</a></span>.&rdquo;
+        </div>
+        <div><span class="venue">ICLR 2026</span>.</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ================= awards ================= -->
+  <section class="section">
+    <h2 class="section-title">Awards &amp; Honors</h2>
+    <div class="entry">
+      <div class="row">
+        <span class="left title">Outstanding Poster Award, IPIU</span>
+        <span class="right">2025</span>
+      </div>
+      <div class="note">“HDR-NSFF: High Dynamic Range Neural Scene Flow Fields”</div>
+    </div>
+  </section>
+
+  <!-- ================= professional activities ================= -->
+  <section class="section">
+    <h2 class="section-title">Professional Activities</h2>
+    <h3 class="subsection-title">Reviewer for Conference Papers</h3>
+    <ul class="list list--tight">
+      <li>IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) &ndash; 2026</li>
+      <li>Conference on Neural Information Processing Systems (NeurIPS) &ndash; 2026</li>
+    </ul>
+
+    <h3 class="subsection-title">Infrastructure</h3>
+    <ul class="list list--tight">
+      <li>GPU cluster and shared-server administration, KAIST AMILab &ndash; 2024 – Present</li>
+    </ul>
+  </section>
+
+  <!-- ================= experience ================= -->
+  <section class="section">
+    <h2 class="section-title">Experience</h2>
+
+    <div class="entry">
+      <div class="row">
+        <span class="left title">Advanced Machine Intelligence Lab, POSTECH</span>
+        <span class="right">Pohang, Korea</span>
+      </div>
+      <div class="row">
+        <span class="left detail">Undergraduate Research Intern (Advisor:
+          <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a>)</span>
+        <span class="right">2023</span>
+      </div>
+      <div class="note">Robust optical flow estimation under exposure change.</div>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <span class="left title">Samsung Mobile eXperience, Communication Processor Lab</span>
+        <span class="right">Suwon, Korea</span>
+      </div>
+      <div class="row">
+        <span class="left detail">Research Intern (Advisor: Yongsang Cho)</span>
+        <span class="right">Jul. – Aug. 2022</span>
+      </div>
+      <div class="note">Smartwatch-based hand gesture recognition.</div>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <span class="left title">SK Hynix, Test Prior Technology Team</span>
+        <span class="right">Seongnam, Korea</span>
+      </div>
+      <div class="row">
+        <span class="left detail">Intern</span>
+        <span class="right">Jun. – Aug. 2021</span>
+      </div>
+      <div class="note">Performance and quality assessment methodology for SSD and HDD.</div>
+    </div>
+  </section>
+
+  <!-- ================= teaching ================= -->
+  <section class="section">
+    <h2 class="section-title">Teaching</h2>
+    <ul class="list">
+      <li>
+        <div class="row">
+          <span class="left">Teaching Assistant, EECE372 Microprocessor Architecture and Applications, POSTECH</span>
+          <span class="right">2024</span>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <span class="left">Teaching Assistant, Computer Vision Theory, NAVER Boostcamp AI Tech 7th</span>
+          <span class="right">2024</span>
+        </div>
+      </li>
+      <li>
+        <div class="row">
+          <span class="left">Tutor, University Physics 1 &amp; 2, Student Mentoring Program, POSTECH</span>
+          <span class="right">2021 – 2022</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <p class="note" style="margin-top:20pt;color:var(--gray)">Last updated September 2026</p>
+
+</div>
+
+<noscript>
+  <style>.src{display:block} .src--noscript{padding:24px}</style>
+</noscript>
+
 <script>
-// highlight the section you're reading in the left rail
+/* Flow the source content into as many A4 sheets as it needs, so the screen
+ * shows exactly what printing produces. Blocks are moved, not cloned, except
+ * for the shallow "shells" that continue a section across a page break. */
 (function () {
-  var links = [].slice.call(document.querySelectorAll('nav a'));
-  var map = {};
-  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-  if (!('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        links.forEach(function (a) { a.classList.remove('on'); });
-        if (map[e.target.id]) map[e.target.id].classList.add('on');
-      }
+  var src = document.getElementById('src');
+  var pages = document.getElementById('pages');
+  var pool = document.createDocumentFragment();
+  while (src.firstChild) pool.appendChild(src.firstChild);
+
+  var body = null;
+
+  function newSheet() {
+    var sheet = document.createElement('div');
+    sheet.className = 'sheet';
+    body = document.createElement('div');
+    body.className = 'sheet-body';
+    sheet.appendChild(body);
+    pages.appendChild(sheet);
+    return body;
+  }
+
+  function overflows() {
+    return body.scrollHeight > body.clientHeight + 0.5;
+  }
+
+  /* Rebuild the ancestor chain on a fresh sheet and return its deepest node,
+   * so a split section continues inside the same element structure. */
+  function restart(container) {
+    var chain = [], old = body;
+    for (var n = container; n && n !== old; n = n.parentNode) chain.unshift(n);
+    newSheet();
+    var cur = body;
+    chain.forEach(function (n) {
+      var shell = n.cloneNode(false);
+      cur.appendChild(shell);
+      cur = shell;
     });
-  }, { rootMargin: '-10% 0px -80% 0px' });
-  document.querySelectorAll('section[id]').forEach(function (s) { io.observe(s); });
+    return cur;
+  }
+
+  function splittable(node) {
+    return node.children && node.children.length > 1 &&
+      (node.tagName === 'UL' || node.classList.contains('section'));
+  }
+
+  /* Returns the container to keep appending into (may live on a later sheet). */
+  function put(container, node) {
+    container.appendChild(node);
+    if (!overflows()) return container;
+    container.removeChild(node);
+
+    if (!splittable(node)) {
+      var fresh = restart(container);
+      fresh.appendChild(node);
+      return fresh;
+    }
+
+    var shell = node.cloneNode(false);
+    container.appendChild(shell);
+    var cur = shell;
+    var kids = [].slice.call(node.children);
+    for (var i = 0; i < kids.length; i++) cur = put(cur, kids[i]);
+    if (!shell.children.length && shell.parentNode) shell.parentNode.removeChild(shell);
+    return cur;
+  }
+
+  function isHeading(el) {
+    return el && /^H[1-6]$/.test(el.tagName);
+  }
+
+  /* A heading left alone at the foot of a sheet belongs with what follows it. */
+  function unorphanHeadings() {
+    var sheets = [].slice.call(pages.children);
+    for (var i = 0; i < sheets.length - 1; i++) {
+      var here = sheets[i].firstChild, next = sheets[i + 1].firstChild;
+      var last = here.lastElementChild;
+      while (last && last.lastElementChild && !isHeading(last.lastElementChild)) {
+        last = last.lastElementChild;
+      }
+      var tail = last && isHeading(last.lastElementChild) ? last.lastElementChild : null;
+      if (!tail || last.children.length !== 1) continue;
+
+      var target = next.firstElementChild;
+      if (target && target.tagName === last.tagName && target.className === last.className) {
+        target.insertBefore(tail, target.firstChild);
+      } else {
+        var shell = last.cloneNode(false);
+        shell.appendChild(tail);
+        next.insertBefore(shell, next.firstChild);
+      }
+      if (!last.children.length && last.parentNode) last.parentNode.removeChild(last);
+      if (!here.children.length) { sheets[i].remove(); }
+    }
+  }
+
+  function numberPages() {
+    var sheets = [].slice.call(pages.children);
+    if (sheets.length < 2) return;
+    sheets.forEach(function (sheet, i) {
+      var n = document.createElement('div');
+      n.className = 'pagenum';
+      n.textContent = String(i + 1);
+      sheet.appendChild(n);
+    });
+  }
+
+  /* Scale the whole A4 stack down when the viewport is narrower than a sheet. */
+  function fitToWidth() {
+    var wrap = document.querySelector('.fit');
+    pages.style.transform = '';
+    wrap.style.height = '';
+    var avail = wrap.clientWidth;
+    var natural = pages.offsetWidth;
+    if (!natural || avail >= natural) return;
+    var scale = avail / natural;
+    pages.style.transform = 'scale(' + scale + ')';
+    wrap.style.height = Math.ceil(pages.offsetHeight * scale) + 'px';
+  }
+
+  function paginate() {
+    pages.innerHTML = '';
+    newSheet();
+    var blocks = [].slice.call(pool.childNodes).filter(function (n) {
+      return n.nodeType === 1;
+    });
+    var cur = body;
+    blocks.forEach(function (b) { cur = put(body, b); });
+    unorphanHeadings();
+    numberPages();
+    fitToWidth();
+  }
+
+  paginate();
+  window.addEventListener('load', function () { fitToWidth(); });
+  var t;
+  window.addEventListener('resize', function () {
+    clearTimeout(t);
+    t = setTimeout(fitToWidth, 120);
+  });
 })();
-
-
 </script>
+
 </body>
 </html>
