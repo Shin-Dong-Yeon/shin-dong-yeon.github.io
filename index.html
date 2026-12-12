@@ -113,7 +113,7 @@ h2{
 
 /* selected research */
 .work{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:26px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
 }
 .work a{border:0;display:block}
 .work .cover{display:block}
@@ -122,7 +122,7 @@ h2{
   aspect-ratio:16/9;background:#e6e7e3;border-radius:3px;overflow:hidden;
   display:flex;align-items:center;justify-content:center;
   font-family:var(--serif);color:var(--muted);font-size:15px;
-  margin-bottom:9px;
+  margin-bottom:7px;
 }
 .work .frame img{width:100%;height:100%;object-fit:cover;display:block}
 .work .frame video{
@@ -131,9 +131,8 @@ h2{
 .work .frame .reveal{opacity:0;transition:opacity .3s}
 .work .cover:hover .reveal,.work .cover:focus-visible .reveal{opacity:1}
 .work .cover:hover .frame,.work .cover:focus-visible .frame{box-shadow:0 0 0 1px var(--light)}
-.work .venue{font-size:12.5px;color:var(--light-deep);font-weight:500}
-.work .name-of{font-weight:600;margin-top:1px}
-.work .blurb{font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.work .venue{font-size:12px;color:var(--light-deep);font-weight:500}
+.work .name-of{font-weight:600;font-size:14px;line-height:1.35;margin-top:1px}
 
 /* publications */
 .pubs{margin:0;padding:0;list-style:none;counter-reset:none}
@@ -160,7 +159,6 @@ h2{
 .pubs .me{color:var(--ink);font-weight:600}
 .pubs .at{font-size:13.5px;color:var(--light-deep);margin-top:2px;display:block}
 .group{font-size:13px;color:var(--muted);margin:22px 0 2px}
-.group:first-of-type{margin-top:0}
 
 .plain{margin:0;padding:0;list-style:none}
 .plain li{padding:8px 0;border-bottom:1px solid var(--line)}
@@ -178,7 +176,8 @@ footer{color:var(--muted);font-size:13px;padding-top:8px}
   .rail{position:static}
   .portrait{width:132px;height:132px;font-size:36px}
   nav{display:none}
-  .work{grid-template-columns:1fr}
+  .work{grid-template-columns:repeat(3,1fr);gap:10px}
+  .work .name-of{font-size:12.5px}
   .pubs li.has-media{grid-template-columns:1fr;gap:9px}
   .row,.service{grid-template-columns:1fr;gap:2px}
   .when{padding-top:0;order:-1}
@@ -191,7 +190,7 @@ footer{color:var(--muted);font-size:13px;padding-top:8px}
   .shell{display:block;max-width:none;padding:0}
   .rail{position:static;margin-bottom:20pt}
   nav,.portrait{display:none}
-  .work{grid-template-columns:repeat(2,1fr)}
+  .work{grid-template-columns:repeat(3,1fr)}
   .work .frame{display:none}
   .pubs li.has-media{display:block}
   .pubs .thumb{display:none}
@@ -223,11 +222,11 @@ footer{color:var(--muted);font-size:13px;padding-top:8px}
     <nav aria-label="Sections">
       <ol>
         <li><a href="#research">Selected research</a></li>
-        <li><a href="#education">Education</a></li>
         <li><a href="#publications">Publications</a></li>
         <li><a href="#awards">Awards</a></li>
         <li><a href="#service">Service</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
       </ol>
     </nav>
   </header>
@@ -248,17 +247,15 @@ footer{color:var(--muted);font-size:13px;padding-top:8px}
       <h2>Selected research</h2>
       <div class="work">
         <div class="card">
-          <a class="cover" href="https://shin-dong-yeon.github.io/HDR-NSFF/" aria-label="HDR-NSFF project page">
+          <div class="cover" aria-label="Scene change detection and update: before, after, O-SCD and ours on an office desk scene">
             <div class="frame">
-              <img src="images/big_jump_l.png" alt="HDR-NSFF teaser">
-              <video class="reveal" muted loop playsinline preload="none">
-                <source src="videos/big_jump.mp4" type="video/mp4">
+              <video autoplay muted loop playsinline preload="auto" poster="images/gencup_office.jpg">
+                <source src="videos/gencup_office.mp4" type="video/mp4">
               </video>
             </div>
-            <div class="venue">ICLR 2026</div>
-            <div class="name-of">HDR-NSFF</div>
-            <div class="blurb">High dynamic range radiance fields for dynamic scenes, from alternately exposed monocular video</div>
-          </a>
+            <div class="venue">Under review</div>
+            <div class="name-of">Scene Change Detect and Update</div>
+          </div>
         </div>
         <div class="card">
           <a class="cover" href="https://kim-geonu.github.io/Ref-GeNVS/" aria-label="Ref-GeNVS project page">
@@ -268,38 +265,19 @@ footer{color:var(--muted);font-size:13px;padding-top:8px}
               </video>
             </div>
             <div class="venue">ECCV 2026</div>
-            <div class="name-of">Reflection-aware World Generation</div>
-            <div class="blurb">Generative novel view synthesis that keeps reflections physically consistent</div>
+            <div class="name-of">Ref-GeNVS</div>
           </a>
         </div>
-      </div>
-    </section>
-
-    <section id="education">
-      <h2>Education</h2>
-      <div class="row">
-        <div class="when">Mar 2026 —<span class="here" title="Current"></span></div>
-        <div class="what">
-          <strong>Ph.D., Electrical Engineering</strong>
-          <span class="sub">KAIST · Daejeon, Korea</span>
-          <p>Advisor: <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a></p>
-        </div>
-      </div>
-      <div class="row">
-        <div class="when">Feb 2024 – Feb 2026</div>
-        <div class="what">
-          <strong>M.S., Electrical Engineering</strong>
-          <span class="sub">POSTECH · Pohang, Korea</span>
-          <p>Advisor: <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a><br>
-             Thesis: High Dynamic Range Space-Time View Synthesis of Dynamic Scenes</p>
-        </div>
-      </div>
-      <div class="row">
-        <div class="when">Feb 2019 – Feb 2024</div>
-        <div class="what">
-          <strong>B.S., Electrical Engineering</strong>
-          <span class="sub">POSTECH · Pohang, Korea</span>
-          <p>Undergraduate thesis advisor: Chulhong Kim</p>
+        <div class="card">
+          <a class="cover" href="https://shin-dong-yeon.github.io/HDR-NSFF/" aria-label="HDR-NSFF project page">
+            <div class="frame">
+              <video autoplay muted loop playsinline preload="auto" poster="images/hdr_nsff_bear.jpg">
+                <source src="videos/hdr_nsff_bear.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="venue">ICLR 2026</div>
+            <div class="name-of">HDR-NSFF</div>
+          </a>
         </div>
       </div>
     </section>
@@ -307,7 +285,6 @@ footer{color:var(--muted);font-size:13px;padding-top:8px}
     <section id="publications">
       <h2>Publications</h2>
 
-      <p class="group">Conference</p>
       <ul class="pubs">
         <li class="has-media">
           <a class="thumb" href="https://kim-geonu.github.io/Ref-GeNVS/" aria-label="Ref-GeNVS project page">
@@ -324,8 +301,7 @@ footer{color:var(--muted);font-size:13px;padding-top:8px}
         </li>
         <li class="has-media">
           <a class="thumb" href="https://shin-dong-yeon.github.io/HDR-NSFF/" aria-label="HDR-NSFF project page">
-            <img src="images/big_jump_l.png" alt="">
-            <video class="reveal" muted loop playsinline preload="none"><source src="videos/big_jump.mp4" type="video/mp4"></video>
+            <video autoplay muted loop playsinline preload="auto" poster="images/hdr_nsff_bear.jpg"><source src="videos/hdr_nsff_bear.mp4" type="video/mp4"></video>
           </a>
           <div>
           <span class="title"><a href="https://arxiv.org/abs/2603.08313">HDR-NSFF: High Dynamic Range Neural Scene Flow Fields</a></span>
@@ -341,30 +317,26 @@ footer{color:var(--muted);font-size:13px;padding-top:8px}
       <p class="group">Under review</p>
       <ul class="pubs">
         <li class="has-media">
-          <span class="thumb"><img src="images/TypoErase_teaser.png" alt=""></span>
+          <span class="thumb">
+            <video autoplay muted loop playsinline preload="auto" poster="images/gencup_office.jpg"><source src="videos/gencup_office.mp4" type="video/mp4"></video>
+          </span>
           <div>
-          <span class="title tentative">A training-free, image-level defense against typographic attacks on vision-language models</span>
+          <span class="title tentative">Scene change detection and update with point-cloud memory, robust to large viewpoint changes via generative rendering</span>
           </div>
         </li>
         <li class="has-media">
-          <span class="thumb natural"><img src="images/blur2avatar_teaser_2.png" alt=""></span>
+          <span class="thumb">
+            <video autoplay muted loop playsinline preload="auto" poster="images/blur2avatar_thumb.jpg"><source src="videos/blur2avatar_teaser.mp4" type="video/mp4"></video>
+          </span>
           <div>
           <span class="title tentative">Animatable Gaussian head avatars synthesized from a single motion-blurred portrait image</span>
           </div>
         </li>
-      </ul>
-
-      <p class="group">Workshop</p>
-      <ul class="pubs">
-        <li>
-          <span class="title"><a href="https://openreview.net/forum?id=yYNpug2B8d">Dynamic HDR Radiance Fields via Neural Scene Flow</a></span>
-          <span class="authors"><span class="me">Shin Dong-Yeon</span>, <a href="https://kim-junseong.github.io/">Kim Jun-Seong</a>, <a href="https://sites.google.com/view/kwon-byung--ki/">Kwon Byung-Ki</a>, <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a></span>
-          <span class="at">ICCV Workshop on Wild3D, 2025</span>
-        </li>
-        <li>
-          <span class="title">HDR-NSFF: High Dynamic Range Neural Scene Flow Fields</span>
-          <span class="authors"><span class="me">Shin Dong-Yeon</span>, <a href="https://kim-junseong.github.io/">Kim Jun-Seong</a>, <a href="https://sites.google.com/view/kwon-byung--ki/">Kwon Byung-Ki</a>, <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a></span>
-          <span class="at">37th Workshop on Image Processing and Image Understanding (IPIU), 2025 · Outstanding Poster Award</span>
+        <li class="has-media">
+          <span class="thumb"><img src="images/TypoErase_teaser.png" alt=""></span>
+          <div>
+          <span class="title tentative">A training-free, image-level defense against typographic attacks on vision-language models</span>
+          </div>
         </li>
       </ul>
     </section>
@@ -380,7 +352,7 @@ footer{color:var(--muted);font-size:13px;padding-top:8px}
       <h2>Service</h2>
       <div class="service">
         <div class="when">Reviewer</div>
-        <div class="what"><span>NeurIPS 2026</span><span>WACV 2026</span></div>
+        <div class="what"><span>ICLR 2027</span><span>NeurIPS 2026</span><span>WACV 2026</span></div>
       </div>
       <div class="service" style="border-top:1px solid var(--line)">
         <div class="when">Infrastructure</div>
@@ -412,6 +384,35 @@ footer{color:var(--muted);font-size:13px;padding-top:8px}
           <strong>Intern</strong>
           <span class="sub">SK Hynix, Test Prior Technology Team · Seongnam</span>
           <p>Performance and quality assessment methodology for SSD and HDD</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="row">
+        <div class="when">Mar 2026 —<span class="here" title="Current"></span></div>
+        <div class="what">
+          <strong>Ph.D., Electrical Engineering</strong>
+          <span class="sub">KAIST · Daejeon, Korea</span>
+          <p>Advisor: <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a></p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Feb 2024 – Feb 2026</div>
+        <div class="what">
+          <strong>M.S., Electrical Engineering</strong>
+          <span class="sub">POSTECH · Pohang, Korea</span>
+          <p>Advisor: <a href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a><br>
+             Thesis: High Dynamic Range Space-Time View Synthesis of Dynamic Scenes</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Feb 2019 – Feb 2024</div>
+        <div class="what">
+          <strong>B.S., Electrical Engineering</strong>
+          <span class="sub">POSTECH · Pohang, Korea</span>
+          <p>Undergraduate thesis advisor: Chulhong Kim</p>
         </div>
       </div>
     </section>
